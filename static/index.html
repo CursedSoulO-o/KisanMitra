@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KisanMitra — Mandi Prices &amp; Pest Help</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-decor" aria-hidden="true">
+  <span class="leaf leaf-1">🌿</span>
+  <span class="leaf leaf-2">🌾</span>
+  <span class="leaf leaf-3">🍃</span>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <span class="brand-icon">🌾</span>
+      <div>
+        <h1>KisanMitra</h1>
+        <p class="tagline" data-en="Better prices. Healthier crops." data-hi="बेहतर भाव। स्वस्थ फसल।">Better prices. Healthier crops.</p>
+      </div>
+    </div>
+    <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">
+      <span class="lang-toggle-track">
+        <span class="lang-toggle-thumb"></span>
+        <span class="lang-opt lang-en">EN</span>
+        <span class="lang-opt lang-hi">हिं</span>
+      </span>
+    </button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab-btn active" data-tab="price" role="tab" aria-selected="true">
+    <span class="tab-icon">💰</span>
+    <span data-en="Mandi Price" data-hi="मंडी भाव">Mandi Price</span>
+  </button>
+  <button class="tab-btn" data-tab="pest" role="tab" aria-selected="false">
+    <span class="tab-icon">🐛</span>
+    <span data-en="Pest &amp; Disease" data-hi="कीट व रोग">Pest &amp; Disease</span>
+  </button>
+  <span class="tab-indicator" id="tabIndicator"></span>
+</nav>
+
+<main class="content">
+
+  <!-- ===================== PRICE PANEL ===================== -->
+  <section id="price-panel" class="panel active">
+    <form id="price-form" class="card form-card">
+      <h2 data-en="Find the best mandi price" data-hi="सबसे अच्छा मंडी भाव खोजें">Find the best mandi price</h2>
+      <p class="card-sub" data-en="Live prices from government mandis, sorted best-first." data-hi="सरकारी मंडियों के ताज़ा भाव, सबसे अच्छे भाव पहले।">Live prices from government mandis, sorted best-first.</p>
+
+      <div class="field">
+        <label for="crop" data-en="Crop" data-hi="फसल">Crop</label>
+        <input id="crop" name="crop" type="text" required
+               data-en-ph="e.g. Wheat" data-hi-ph="जैसे गेहूं"
+               placeholder="e.g. Wheat" autocomplete="off">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="state" data-en="State" data-hi="राज्य">State</label>
+          <input id="state" name="state" type="text" required
+                 data-en-ph="e.g. Punjab" data-hi-ph="जैसे पंजाब"
+                 placeholder="e.g. Punjab" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="district" data-en="District (optional)" data-hi="जिला (वैकल्पिक)">District (optional)</label>
+          <input id="district" name="district" type="text"
+                 data-en-ph="e.g. Ludhiana" data-hi-ph="जैसे लुधियाना"
+                 placeholder="e.g. Ludhiana" autocomplete="off">
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary">
+        <span class="btn-label" data-en="Get best price" data-hi="भाव पता करें">Get best price</span>
+        <span class="btn-spinner" hidden></span>
+      </button>
+    </form>
+
+    <div id="price-results" class="results" aria-live="polite"></div>
+  </section>
+
+  <!-- ===================== PEST PANEL ===================== -->
+  <section id="pest-panel" class="panel">
+    <form id="pest-form" class="card form-card">
+      <h2 data-en="Describe the problem" data-hi="समस्या बताएं">Describe the problem</h2>
+      <p class="card-sub" data-en="Tell us the crop and what you're seeing — an AI farm advisor will suggest a local remedy." data-hi="फसल का नाम और समस्या बताएं — AI सलाहकार स्थानीय उपाय सुझाएगा।">Tell us the crop and what you're seeing — an AI farm advisor will suggest a local remedy.</p>
+
+      <div class="field">
+        <label for="pest-description" data-en="Crop &amp; symptoms" data-hi="फसल और लक्षण">Crop &amp; symptoms</label>
+        <textarea id="pest-description" name="description" rows="4" required
+                  data-en-ph="e.g. Cotton — small white insects under the leaves, leaves turning yellow"
+                  data-hi-ph="जैसे कपास — पत्तों के नीचे छोटे सफेद कीड़े, पत्ते पीले पड़ रहे हैं"
+                  placeholder="e.g. Cotton — small white insects under the leaves, leaves turning yellow"></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary">
+        <span class="btn-label" data-en="Get remedy" data-hi="उपाय जानें">Get remedy</span>
+        <span class="btn-spinner" hidden></span>
+      </button>
+    </form>
+
+    <div id="pest-results" class="results" aria-live="polite"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p data-en="Built for a hackathon · Prices via data.gov.in · Advice via AI, not a substitute for your local Krishi Vigyan Kendra"
+     data-hi="हैकाथॉन के लिए बनाया गया · भाव data.gov.in से · सलाह AI द्वारा — अपने कृषि विज्ञान केंद्र का विकल्प नहीं">
+    Built for a hackathon · Prices via data.gov.in · Advice via AI, not a substitute for your local Krishi Vigyan Kendra
+  </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
